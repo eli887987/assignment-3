@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reusable Navbar Component Demo</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+      }
+
+      nav {
+        background-color: #333;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .nav-brand {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: bold;
+        text-decoration: none;
+      }
+
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 2rem;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: #4caf50;
+      }
+
+      main {
+        padding: 2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar will be injected here -->
+    <div id="navbar-container"></div>
+
+    <main>
+      <h1>Welcome to the Reusable Component Demo</h1>
+      <p>The navbar above was injected using JavaScript!</p>
+    </main>
+
+    <script>
+      // Reusable, configurable Navbar component function
+      function createConfigurableNavbar(brandName, links) {
+        return `
+          <nav aria-label="Main navigation">
+            <a href="#" class="nav-brand">${brandName}</a>
+            <ul class="nav-links">
+              ${links
+                .map(
+                  (link) => `<li><a href="${link.url}">${link.text}</a></li>`
+                )
+                .join("")}
+            </ul>
+          </nav>
+        `;
+      }
+
+      // === CONFIGURE YOUR NAVBAR HERE ===
+      const brand = "My Website";
+      const navLinks = [
+        { text: "Home", url: "#home" },
+        { text: "About", url: "#about" },
+        { text: "Services", url: "#services" },
+        { text: "Contact", url: "#contact" }
+      ];
+
+      // Inject the navbar into the container
+      const navbarContainer = document.getElementById("navbar-container");
+      navbarContainer.innerHTML = createConfigurableNavbar(brand, navLinks);
+    </script>
+  </body>
+</html>
